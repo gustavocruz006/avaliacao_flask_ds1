@@ -1,19 +1,10 @@
-# Ambiente virtual
-venv/
 .venv/
-env/
-
-# Python
+venv/
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Banco de dados local
 *.db
+*.sqlite
+*.sqlite3
 instance/
-
-# Arquivos temporários e configurações locais
-.env
-.vscode/
-.DS_Store
-Thumbs.db
+static/uploads/*
+!static/uploads/padrao.png

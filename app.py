@@ -1,7 +1,7 @@
 import os
 from flask import Flask
 from extensions import db
-
+from models import Categoria, Produto, Movimentacao
 app = Flask(__name__)
 
 app.config["SECRET_KEY"] = "chave-secreta"

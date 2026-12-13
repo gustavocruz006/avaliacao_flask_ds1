@@ -6,6 +6,7 @@
     <title>Avaliação Final - DS1</title>
     <style>
         body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 15px; }
+        nav { margin-bottom: 15px; padding: 10px; background: #e9ecef; border-radius: 4px; }
         .alert { padding: 10px; margin-bottom: 15px; border-radius: 4px; font-weight: bold; }
         .alert-danger { background: #f8d7da; color: #721c24; }
         .alert-success { background: #d4edda; color: #155724; }
@@ -17,10 +18,16 @@
         button { cursor: pointer; }
         a { margin-right: 8px; }
         .inline-form { display: inline; padding: 0; margin: 0; border: 0; background: none; }
+        .estoque-zero { color: #dc3545; font-weight: bold; }
     </style>
 </head>
 <body>
     <h2>Sistema de Gestão - Avaliação Prática DS1</h2>
+    <nav>
+        <a href="{{ url_for('rotas.index') }}">Produtos</a>
+        <a href="{{ url_for('rotas.movimentar') }}">Movimentar Estoque</a>
+        <a href="{{ url_for('rotas.historico') }}">Histórico</a>
+    </nav>
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             {% for category, msg in messages %}

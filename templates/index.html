@@ -28,6 +28,7 @@
                 <th>ID</th>
                 <th>Nome</th>
                 <th>Preço</th>
+                <th>Estoque Atual</th>
                 <th>Categoria</th>
                 <th>Ações</th>
             </tr>
@@ -39,6 +40,7 @@
                 <td>{{ p.id }}</td>
                 <td>{{ p.nome }}</td>
                 <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+                <td class="{% if p.estoque == 0 %}estoque-zero{% endif %}">{{ p.estoque }}</td>
                 <td>{{ p.categoria.nome }}</td>
                 <td>
                     <a href="{{ url_for('rotas.editar', id=p.id) }}">Editar</a>
@@ -49,7 +51,7 @@
                 </td>
             </tr>
             {% else %}
-            <tr><td colspan="6">Nenhum produto cadastrado.</td></tr>
+            <tr><td colspan="7">Nenhum produto cadastrado.</td></tr>
             {% endfor %}
         </tbody>
     </table>

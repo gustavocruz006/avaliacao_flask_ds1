@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h3>Histórico de Movimentações</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Data / Hora</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in movimentacoes %}
+            <tr>
+                <td>{{ m.id }}</td>
+                <td>{{ m.produto.nome }}</td>
+                <td>{{ m.tipo }}</td>
+                <td>{{ m.quantidade }}</td>
+                <td>{{ m.data_hora.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">Nenhuma movimentação registrada.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{{ url_for('rotas.index') }}">Voltar para produtos</a>
+{% endblock %}

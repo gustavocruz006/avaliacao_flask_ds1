@@ -1,112 +1,40 @@
-# Sistema de Gestão de Produtos - DS1
+# Sistema de Gestão de Produtos e Controle de Estoque - Avaliação DS1
 
-## Descrição
+Aplicação web desenvolvida em **Python** com **Flask** e **Flask-SQLAlchemy** para cadastro de produtos por categoria, movimentação de estoque (entradas e saídas) e consulta de histórico.
 
-Sistema web desenvolvido em Flask para cadastrar, consultar, editar e excluir produtos. Os dados são armazenados em um banco SQLite usando Flask-SQLAlchemy. Cada produto pertence a uma categoria, formando um relacionamento de um para muitos (1:N).
+## Estrutura do Banco de Dados (3 Tabelas)
 
-## Tecnologias utilizadas
+O banco relacional SQLite (`produtos.db`) é composto por três tabelas com relacionamentos `1:N`:
 
-- Python
-- Flask
-- Flask-SQLAlchemy
-- SQLite
-- HTML e CSS
-- Git e GitHub
+1. **`categorias` (`Categoria`)**
+   - `id` (PK), `nome` (único)
+   - Relacionamento `1:N` com `produtos`.
+2. **`produtos` (`Produto`)**
+   - `id` (PK), `nome`, `preco`, `estoque` (inteiro, padrão `0`), `imagem` (padrão `padrao.png`), `categoria_id` (FK -> `categorias.id`)
+   - Relacionamento `1:N` com `movimentacoes`.
+3. **`movimentacoes` (`Movimentacao`)**
+   - `id` (PK), `produto_id` (FK -> `produtos.id`), `tipo` (`"Entrada"` ou `"Saída"`), `quantidade` (inteiro), `data_hora` (Data/Hora automática)
 
-## Estrutura de pastas
+## Regras de Negócio e Funcionalidades
 
-```text
-avaliacao_flask_ds1/
-├── app.py
-├── models.py
-├── routes.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   └── editar.html
-└── static/
-    └── uploads/
-        └── padrao.png
-```
+- **Controle de Estoque (`/movimentar`):**
+  - **Entrada:** soma a quantidade informada ao `produto.estoque` atual.
+  - **Saída:** subtrai a quantidade informada do `produto.estoque` atual.
+  - **Trava de Segurança:** bloqueia o registro (`commit()`) e exibe uma *Flash Message* (`danger`) caso a quantidade seja menor ou igual a zero ou caso a quantidade de saída seja maior que o estoque disponível.
+- **Indicador Visual (`/`):**
+  - A listagem principal exibe a coluna **Estoque Atual** e destaca o valor em vermelho quando `estoque == 0`.
+- **Histórico de Movimentações (`/historico`):**
+  - Lista todas as movimentações em ordem decrescente (mais recentes primeiro), exibindo o nome do produto via relacionamento ORM (`m.produto.nome`), o tipo, a quantidade e a data/hora formatada (`dd/mm/aaaa HH:MM:SS`).
 
-## Como executar localmente
-
-1. Instale o Python.
-2. Abra a pasta do projeto no VS Code.
-3. Crie e ative um ambiente virtual:
-
-   **Windows PowerShell**
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
-
-4. Instale as dependências:
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-5. Execute o projeto:
-   ```bash
-   python app.py
-   ```
-
-6. Abra no navegador o endereço informado no terminal, normalmente `http://127.0.0.1:5000`.
-
-O banco `produtos.db` é criado automaticamente na primeira execução. Também são inseridas três categorias iniciais: Eletrônicos, Informática e Acessórios.
-
-## Funcionalidades
-
-- Cadastro de produtos com nome, preço, categoria e foto opcional.
-- Uso de `padrao.png` quando nenhuma foto é enviada.
-- Validação de nome, preço, categoria e extensão de imagem.
-- Pesquisa por nome, com ordenação alfabética.
-- Edição de nome, preço, categoria e foto.
-- Exclusão do produto e remoção da foto associada, preservando `padrao.png`.
-- Relacionamento 1:N entre Categoria e Produto.
-
-## Comandos Git utilizados
-
-Execute os comandos no terminal, dentro da pasta do projeto. Substitua o endereço pelo link do seu repositório público no GitHub.
+## Como Executar o Projeto
 
 ```bash
-git init
-```
-Inicializa um repositório Git na pasta do projeto.
+# Criar e ativar o ambiente virtual
+python -m venv .venv
+.venv\Scripts\activate
 
-```bash
-git status
-```
-Mostra os arquivos modificados e os arquivos que ainda não foram adicionados.
+# Instalar as dependências
+pip install -r requirements.txt
 
-```bash
-git add .
-```
-Adiciona os arquivos do projeto à área de preparação. O `.gitignore` impede o envio de arquivos desnecessários, como o banco local e o ambiente virtual.
-
-```bash
-git commit -m "Primeira versão do sistema de gestão"
-```
-Registra uma versão dos arquivos no histórico do Git.
-
-```bash
-git branch -M main
-```
-Define o nome da branch principal como `main`.
-
-```bash
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-```
-Conecta o repositório local ao repositório criado no GitHub.
-
-```bash
-git push -u origin main
-```
-Envia os arquivos para o GitHub e configura a branch remota padrão.
-
-## Observação
-
-A imagem `static/uploads/padrao.png` é a imagem utilizada quando o produto não possui foto. As extensões permitidas neste projeto são PNG, JPG, JPEG e GIF. Se a lista de extensões ensinada em aula for diferente, ajuste a variável `EXTENSOES_PERMITIDAS` em `routes.py`.
+# Executar a aplicação
+python app.py
